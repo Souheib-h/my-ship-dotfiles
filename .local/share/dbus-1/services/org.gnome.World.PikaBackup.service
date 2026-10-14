@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=org.gnome.World.PikaBackup
-Exec=/usr/bin/env GTK_THEME=Adwaita:dark /usr/bin/pika-backup --gapplication-service

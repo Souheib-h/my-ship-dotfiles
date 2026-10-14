@@ -45,3 +45,6 @@ sed -i -E 's/#flcf8a/#f1cf8a/g; s/#([0-9a-fA-F]{6})[0-9a-fA-F];/#\1;/g' \
     "$HOME"/.local/share/themes/*/gtk-{3,4}.0/*.css "$HOME"/.config/gtk-{3,4}.0/*.css 2>/dev/null
 grep -qE '#[0-9a-fA-F]{7};|#flcf8a' "$HOME"/.local/share/themes/*/gtk-{3,4}.0/*.css 2>/dev/null \
     && echo "[!!] gtk css: invalid hex colors remain" || echo "[ok] gtk css: hex colors valid"
+
+# --- ~/.config/gtk-4.0/gtk-dark.css must follow gtk.css (an old static theme copy makes libadwaita apps hang at 100% CPU)
+ln -sf gtk.css "$HOME/.config/gtk-4.0/gtk-dark.css" && echo "[ok] gtk-4.0/gtk-dark.css -> gtk.css"

@@ -46,5 +46,8 @@ sed -i -E 's/#flcf8a/#f1cf8a/g; s/#([0-9a-fA-F]{6})[0-9a-fA-F];/#\1;/g' \
 grep -qE '#[0-9a-fA-F]{7};|#flcf8a' "$HOME"/.local/share/themes/*/gtk-{3,4}.0/*.css 2>/dev/null \
     && echo "[!!] gtk css: invalid hex colors remain" || echo "[ok] gtk css: hex colors valid"
 
-# --- ~/.config/gtk-4.0/gtk-dark.css must follow gtk.css (an old static theme copy makes libadwaita apps hang at 100% CPU)
-ln -sf gtk.css "$HOME/.config/gtk-4.0/gtk-dark.css" && echo "[ok] gtk-4.0/gtk-dark.css -> gtk.css"
+
+# --- gtk-dark.css must not exist (gtk.css + gtk-dark.css = 2 full themes: libadwaita apps like pika hang at 100% CPU)
+rm -f "$HOME/.config/gtk-4.0/gtk-dark.css" && echo "[ok] gtk-4.0/gtk-dark.css absent"
+# --- no min/max/close buttons in GTK apps (tiling WM, Decay-Green renders them as ugly pills)
+gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu:' && echo "[ok] gtk window buttons hidden"

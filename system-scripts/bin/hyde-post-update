@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# run after: cd ~/HyDE && git pull && ./Scripts/install.sh -r
+# 1. HyDE syncs ~/.zshenv (restore_cfg.psv: S) -> put mine back (no ZDOTDIR)
+cat > ~/.zshenv <<'EOF'
+# ~/.zshenv : minimal, the real config is in ~/.zshrc
+typeset -U path PATH
+path=("$HOME/.local/bin" $path)
+export PATH
+EOF
+echo "[ok] ~/.zshenv restored"
+# 2. SDDM: the HyDE installer re-adds its theme
+sudo sed -i 's/^Current=sddm-astronaut-theme$/Current=orbital/' /etc/sddm.conf
+sudo sed -i '/^Current=Candy$/d' /etc/sddm.conf.d/*.conf
+# 3. checks
+echo "--- configerrors:"; hyprctl configerrors
+hyde-shell open --fall dolphin file-manager >/dev/null 2>&1 && echo "[ok] lua env" || echo "[FAIL] lua env"
+echo "--- sddm:"; sudo grep -rh '^Current=' /etc/sddm.conf /etc/sddm.conf.d/ | sort -u
+echo "--- icons: $(gsettings get org.gnome.desktop.interface icon-theme)"
+echo "--- layout: $(hyde-shell layouts --current)"
+
+# --- my dotfiles that HyDE "deploy dots" may overwrite
+REF="$HOME/system-scripts/dotfiles"
+for pair in "kitty.conf:$HOME/.config/kitty/kitty.conf" "dolphinrc:$HOME/.config/dolphinrc"; do
+    ref="$REF/${pair%%:*}"; live="${pair#*:}"
+    if diff -q "$ref" "$live" >/dev/null 2>&1; then
+        echo "[ok] ${pair%%:*} unchanged"
+    else
+        echo "[!!] ${pair%%:*} modified by HyDE -> restore: cp '$ref' '$live'"
+    fi
+done
+grep -q 'listener' "$HOME/.config/hypr/hypridle.conf" && echo "[!!] hypridle has listeners again" || echo "[ok] hypridle: no idle"
+
+# --- install.sh re-imports themes and resets $ICON_THEME (rofi reads hypr.theme, not the state override)
+for t in "$HOME"/.config/hyde/themes/*/hypr.theme; do
+    sed -i -e 's/^\$ICON_THEME.*/$ICON_THEME = BeautySolar/' \
+           -e 's/^\$CURSOR_THEME.*/$CURSOR_THEME = Sweet-cursors/' \
+           -e 's/^\$CURSOR_SIZE.*/$CURSOR_SIZE = 24/' "$t"
+done
+bad=$(grep -L '^\$ICON_THEME = BeautySolar' "$HOME"/.config/hyde/themes/*/hypr.theme)
+[ -z "$bad" ] && echo "[ok] hypr.theme: BeautySolar in all themes" || echo "[!!] still wrong: $bad"
+grep -q 'lock_cmd.*HYDE_LOCKSCREEN=qylock' "$HOME/.config/hypr/hypridle.conf" && echo "[ok] hypridle lock_cmd -> qylock" || echo "[!!] hypridle lock_cmd lost qylock"

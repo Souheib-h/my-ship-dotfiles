@@ -39,3 +39,9 @@ done
 bad=$(grep -L '^\$ICON_THEME = BeautySolar' "$HOME"/.config/hyde/themes/*/hypr.theme)
 [ -z "$bad" ] && echo "[ok] hypr.theme: BeautySolar in all themes" || echo "[!!] still wrong: $bad"
 grep -q 'lock_cmd.*HYDE_LOCKSCREEN=qylock' "$HOME/.config/hypr/hypridle.conf" && echo "[ok] hypridle lock_cmd -> qylock" || echo "[!!] hypridle lock_cmd lost qylock"
+
+# --- some HyDE gtk themes ship invalid hex colors (#flcf8a, 7-digit values): GTK4 apps spam warnings
+sed -i -E 's/#flcf8a/#f1cf8a/g; s/#([0-9a-fA-F]{6})[0-9a-fA-F];/#\1;/g' \
+    "$HOME"/.local/share/themes/*/gtk-{3,4}.0/*.css "$HOME"/.config/gtk-{3,4}.0/*.css 2>/dev/null
+grep -qE '#[0-9a-fA-F]{7};|#flcf8a' "$HOME"/.local/share/themes/*/gtk-{3,4}.0/*.css 2>/dev/null \
+    && echo "[!!] gtk css: invalid hex colors remain" || echo "[ok] gtk css: hex colors valid"

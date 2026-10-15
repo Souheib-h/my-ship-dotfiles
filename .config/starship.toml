@@ -71,7 +71,7 @@ crust = "#11111b"
 
 [os]
 disabled = false
-style = "bg:surface0 fg:text"
+style = "bg:surface0 fg:#ffffff"
 
 [os.symbols]
 Windows = "󰍲"
@@ -96,12 +96,12 @@ RedHatEnterprise = "󱄛"
 
 [username]
 show_always = true
-style_user = "bg:surface0 bold fg:blue"
+style_user = "bg:surface0 bold fg:#ffffff"
 style_root = "bg:surface0 bold fg:red"
 format = '[ $user ]($style)'
 
 [directory]
-style = "fg:mantle bg:teal"
+style = "fg:#ffffff bg:teal"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -116,61 +116,61 @@ truncation_symbol = "…/"
 [git_branch]
 symbol = ""
 style = "bg:blue"
-format = '[[ $symbol $branch ](fg:base bg:blue)]($style)'
+format = '[[ $symbol $branch ](fg:#ffffff bg:blue)]($style)'
 
 [git_status]
 style = "bg:blue"
-format = '[[($all_status$ahead_behind )](fg:base bg:blue)]($style)'
+format = '[[($all_status$ahead_behind )](fg:#ffffff bg:blue)]($style)'
 
 [nodejs]
 symbol = ""
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [c]
 symbol = " "
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [rust]
 symbol = ""
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [golang]
 symbol = ""
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [php]
 symbol = ""
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [java]
 symbol = " "
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [kotlin]
 symbol = ""
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [haskell]
 symbol = ""
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [python]
 symbol = ""
 style = "bg:peach"
-format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
+format = '[[ $symbol( $version) ](fg:#ffffff bg:peach)]($style)'
 
 [docker_context]
 symbol = ""
 style = "bg:#1E3A8A"
-format = '[[ $symbol( $context) ](fg:text bg:#1E3A8A)]($style)'
+format = '[[ $symbol( $context) ](fg:#ffffff bg:#1E3A8A)]($style)'
 
 
 [battery]
@@ -184,19 +184,19 @@ format = "[ $symbol$percentage ]($style)"
 # Optional: color thresholds (changes text color based on battery level)
 [[battery.display]]
 threshold = 15
-style = "bold fg:red bg:#132552"
+style = "bold fg:#ffffff bg:#132552"
 
 [[battery.display]]
 threshold = 40
-style = "bold fg:yellow bg:#132552"
+style = "bold fg:#ffffff bg:#132552"
 
 [[battery.display]]
 threshold = 70
-style = "bold fg:peach bg:#132552"
+style = "bold fg:#ffffff bg:#132552"
 
 [[battery.display]]
 threshold = 100
-style = "bold fg:text bg:#132552"
+style = "bold fg:#ffffff bg:#132552"
 
 
 
@@ -204,7 +204,7 @@ style = "bold fg:text bg:#132552"
 disabled = false
 ssh_only = false
 format = '[ $hostname ]($style)'
-style = "bg:teal fg:mantle"
+style = "bg:teal fg:#ffffff"
 
 
 
@@ -212,7 +212,7 @@ style = "bg:teal fg:mantle"
 disabled = false
 time_format = "%R"
 style = "bg:#19306E"
-format = '[[  $time ](fg:text bg:#19306E)]($style)'
+format = '[[  $time ](fg:#ffffff bg:#19306E)]($style)'
 
 [line_break]
 disabled = false

@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Lint starship.toml for mistakes starship itself ignores silently.
+
+- every color in a style (fg:/bg:/bare) must be a palette name, #RRGGBB,
+  an ANSI name or a 0-255 index (starship drops unknown colors without a word)
+- every configured module must appear in the top-level format string,
+  otherwise its config is dead (it is never rendered)
+"""
+import re
+import sys
+import tomllib
+
+ANSI = {"black", "red", "green", "blue", "yellow", "purple", "cyan", "white"}
+ANSI |= {f"bright-{c}" for c in ANSI}
+MODIFIERS = {"bold", "italic", "underline", "dimmed", "inverted", "blink", "hidden", "strikethrough", "none", "prev_fg", "prev_bg"}
+NOT_MODULES = {"palettes"}
+
+path = sys.argv[1] if len(sys.argv) > 1 else "starship.toml"
+with open(path, "rb") as fh:
+    cfg = tomllib.load(fh)
+
+palette = cfg.get("palettes", {}).get(cfg.get("palette", ""), {})
+errors = []
+
+
+def check_color(color, where):
+    if not color:
+        errors.append(f"{where}: empty color")
+    elif not (color in palette or color in ANSI or re.fullmatch(r"#[0-9a-fA-F]{6}", color)
+              or (color.isdigit() and 0 <= int(color) <= 255)):
+        errors.append(f"{where}: unknown color {color!r}")
+
+
+def check_style(style, where):
+    for token in style.split():
+        low = token.lower()
+        if low in MODIFIERS:
+            continue
+        if low.startswith(("fg:", "bg:")):
+            check_color(token[3:], where)
+        else:
+            check_color(token, where)
+
+
+def walk(node, where):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if where == "" and key in NOT_MODULES:
+                continue
+            walk(value, f"{where}.{key}" if where else key)
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            walk(value, f"{where}[{i}]")
+    elif isinstance(node, str):
+        key = where.rsplit(".", 1)[-1]
+        if key == "style" or key.startswith("style_"):
+            check_style(node, where)
+        # styles embedded in format strings: [text](style)
+        for style in re.findall(r"\]\(([^)$]*)\)", node):
+            check_style(style, where)
+
+
+walk(cfg, "")
+
+fmt = cfg.get("format", "$all")
+if "$all" not in fmt:
+    for module, conf in cfg.items():
+        if module in NOT_MODULES or not isinstance(conf, dict) or conf.get("disabled") is True:
+            continue
+        if f"${module}" not in fmt:
+            errors.append(f"[{module}] is configured but not referenced in format (never rendered)")
+
+for err in errors:
+    print(f"::error file={path}::{err}")
+print(f"{path}: {len(errors)} problem(s)")
+sys.exit(1 if errors else 0)

@@ -6,11 +6,25 @@ $username\
 $hostname\
 $directory\
 [](fg:teal bg:blue)\
+$git_branch\
+$git_status\
 [](fg:blue bg:peach)\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
 [](fg:peach bg:#1E3A8A)\
+$docker_context\
 [](fg:#1E3A8A bg:#1E40AF)\
+$time\
 [](fg:#1E40AF bg:#1E80FF)\
-[](fg:#1E80FF bg:)\
+$battery\
+[](fg:#1E80FF)\
 $line_break$character"""
 
 palette = 'catppuccin_mocha'
@@ -82,8 +96,8 @@ RedHatEnterprise = "󱄛"
 
 [username]
 show_always = true
-style_user = "bg:surface0 fg:bold blue "
-style_root = "bg:surface0 fg:bold red"
+style_user = "bg:surface0 bold fg:blue"
+style_root = "bg:surface0 bold fg:red"
 format = '[ $user ]($style)'
 
 [directory]
@@ -101,87 +115,87 @@ truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:teal"
-format = '[[ $symbol $branch ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:blue"
+format = '[[ $symbol $branch ](fg:base bg:blue)]($style)'
 
 [git_status]
-style = "bg:teal"
-format = '[[($all_status$ahead_behind )](fg:base bg:#1E3A8A)]($style)'
+style = "bg:blue"
+format = '[[($all_status$ahead_behind )](fg:base bg:blue)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [c]
 symbol = " "
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [php]
 symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [java]
 symbol = " "
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [kotlin]
 symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [haskell]
 symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [python]
 symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:#1E3A8A)]($style)'
+style = "bg:peach"
+format = '[[ $symbol( $version) ](fg:base bg:peach)]($style)'
 
 [docker_context]
 symbol = ""
-style = "bg:mantle"
-format = '[[ $symbol( $context) ](fg:#83a598 bg:#1E3A8A)]($style)'
+style = "bg:#1E3A8A"
+format = '[[ $symbol( $context) ](fg:text bg:#1E3A8A)]($style)'
 
- [battery]
- disabled = false
+[battery]
+disabled = false
 full_symbol = ""
 charging_symbol = ""
 discharging_symbol = ""
- # Optional: text style
- format = "[ $percentage ](fg:mantle bg:blue)"
+# Optional: text style
+format = "[ $symbol$percentage ]($style)"
 
- # Optional: color thresholds (changes text color based on battery level)
- [[battery.display]]
- threshold = 15
- style = "bold fg:red"
+# Optional: color thresholds (changes text color based on battery level)
+[[battery.display]]
+threshold = 15
+style = "bold fg:red bg:#1E80FF"
 
- [[battery.display]]
- threshold = 40
- style = "bold fg:yellow"
+[[battery.display]]
+threshold = 40
+style = "bold fg:yellow bg:#1E80FF"
 
- [[battery.display]]
- threshold = 70
- style = "bold fg:peach"
+[[battery.display]]
+threshold = 70
+style = "bold fg:peach bg:#1E80FF"
 
- [[battery.display]]
- threshold = 100
- style = "bold fg:#1E3A8A"
+[[battery.display]]
+threshold = 100
+style = "bold fg:text bg:#1E80FF"
 
 
 
@@ -195,8 +209,8 @@ style = "bg:teal fg:mantle"
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:peach"
-format = '[[  $time ](fg: bg:mantle)]($style)'
+style = "bg:#1E40AF"
+format = '[[  $time ](fg:text bg:#1E40AF)]($style)'
 
 [line_break]
 disabled = false
@@ -205,7 +219,7 @@ disabled = false
 disabled = false
 success_symbol = '[](bold fg:green)'
 error_symbol = '[](bold fg:red)'
-vimcmd_symbol = '[](bold fg:creen)'
+vimcmd_symbol = '[](bold fg:green)'
 vimcmd_replace_one_symbol = '[](bold fg:purple)'
 vimcmd_replace_symbol = '[](bold fg:purple)'
 vimcmd_visual_symbol = '[](bold fg:lavender)'

@@ -49,11 +49,11 @@ TJ=/etc/timeshift/timeshift.json
 if [ -f "$TJ" ] && ! pgrep -x timeshift-gtk >/dev/null; then
     step "Adding Timeshift excludes"
     sudo cp "$TJ" "$TJ.bak"
-    sudo jq '["/var/lib/containerd/**",
+    sudo jq --arg home "$HOME" '["/var/lib/containerd/**",
               "/var/lib/waydroid/**",
               "/var/tmp/**",
-              "/home/darkvador/.cache/**",
-              "/home/darkvador/.vagrant.d/**"] as $n
+              "\($home)/.cache/**",
+              "\($home)/.vagrant.d/**"] as $n
              | .exclude = ($n + ((.exclude // []) - $n))' "$TJ.bak" | sudo tee "$TJ" >/dev/null
     sudo jq -r '.exclude[]' "$TJ" | head -6
 else

@@ -1,6 +1,9 @@
+MenuBar=Disabled
+
 [ExtractDialog]
 1920x1200 screen: Height=600
 1920x1200 screen: Width=1244
+1920x1200 screen: Window-Maximized=true
 
 [General]
 ShowStatusBar=FullWidth
@@ -21,3 +24,7 @@ ToolButtonStyle=IconOnly
 
 [PreviewSettings]
 Plugins=appimagethumbnail,audiothumbnail,comicbookthumbnail,cursorthumbnail,directorythumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,opendocumentthumbnail,svgthumbnail,windowsexethumbnail,windowsimagethumbnail,fontthumbnail,glycin-heif,glycin-image-rs,glycin-jxl,glycin-svg
+
+[Toolbar mainToolBar]
+IconSize=16
+ToolButtonStyle=IconOnly

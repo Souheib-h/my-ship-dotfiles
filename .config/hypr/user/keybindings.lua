@@ -37,7 +37,8 @@ bind(M("E"),         sh("dolphin"),            d .. "file explorer")
 bind(M("B"),         sh("vivaldi"),            d .. "browser")
 bind(M("C"),         sh("code"),               d .. "editor")
 bind(M("X"),         sh("kitty"),              d .. "terminal")
-bind(M("Z"),         sh("vivaldi"),            d .. "web browser")
+bind(M("F"),         sh("firefox"),            d .. "web browser")
+bind(M("Z"),         sh("zen-browser"),            d .. "web browser")
 bind(M("D"),         sh("deadbeef"),            d .. "music player")
 bind(M("T"),         sh("timeshift-launcher"), d .. "Timeshift")
 bind(M("N"),         sh("kitty -e nvim"),      d .. "nvim")
@@ -48,7 +49,7 @@ bind(M("Space"),sh(hyde_cmd(function() return hyde.sh.menu.apps() end, "pkill -x
 ------------------------------------------------------------------
 -- 3. Window / capture
 ------------------------------------------------------------------
-bind(M("F"),     hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), "[Window Management] toggle fullscreen")
+-- bind(M("F"),     hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), "[Window Management] toggle fullscreen")
 
 ------------------------------------------------------------------
 -- 4. Dwindle controls, moved from ALT to SUPER+ALT (SUPER+J togglesplit stays HyDE's)

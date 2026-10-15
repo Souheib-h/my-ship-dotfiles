@@ -14,9 +14,7 @@ $git_status\
 $time\
 [](fg:#19306E bg:#132552)\
 $battery\
-[](fg:#132552 bg:#0E1A3D)\
-[](fg:#0E1A3D bg:#0A1229)\
-[](fg:#0A1229)\
+[](fg:#132552)\
 $line_break$character"""
 
 palette = 'catppuccin_mocha'

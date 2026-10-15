@@ -7,11 +7,16 @@ $hostname\
 $directory\
 $git_branch\
 $git_status\
-[](fg:#94e2d5 bg:#19306E)\
+[](fg:#94e2d5 bg:#89b4fa)\
+[](fg:#89b4fa bg:#fab387)\
+[](fg:#fab387 bg:#1E3A8A)\
+[](fg:#1E3A8A bg:#19306E)\
 $time\
 [](fg:#19306E bg:#132552)\
 $battery\
-[](fg:#132552)\
+[](fg:#132552 bg:#0E1A3D)\
+[](fg:#0E1A3D bg:#0A1229)\
+[](fg:#0A1229)\
 $line_break$character"""
 
 palette = 'catppuccin_mocha'

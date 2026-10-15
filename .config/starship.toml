@@ -20,11 +20,7 @@ $haskell\
 $python\
 [](fg:peach bg:#1E3A8A)\
 $docker_context\
-[](fg:#1E3A8A bg:#1E40AF)\
-$time\
-[](fg:#1E40AF bg:#1E80FF)\
-$battery\
-[](fg:#1E80FF)\
+[](fg:#1E3A8A)\
 $line_break$character"""
 
 palette = 'catppuccin_mocha'
@@ -172,32 +168,6 @@ symbol = ""
 style = "bg:#1E3A8A"
 format = '[[ $symbol( $context) ](fg:text bg:#1E3A8A)]($style)'
 
-[battery]
-disabled = false
-full_symbol = ""
-charging_symbol = ""
-discharging_symbol = ""
-# Optional: text style
-format = "[ $symbol$percentage ]($style)"
-
-# Optional: color thresholds (changes text color based on battery level)
-[[battery.display]]
-threshold = 15
-style = "bold fg:red bg:#1E80FF"
-
-[[battery.display]]
-threshold = 40
-style = "bold fg:yellow bg:#1E80FF"
-
-[[battery.display]]
-threshold = 70
-style = "bold fg:peach bg:#1E80FF"
-
-[[battery.display]]
-threshold = 100
-style = "bold fg:text bg:#1E80FF"
-
-
 
 [hostname]
 disabled = false
@@ -206,11 +176,6 @@ format = '[ $hostname ]($style)'
 style = "bg:teal fg:mantle"
 
 
-[time]
-disabled = false
-time_format = "%R"
-style = "bg:#1E40AF"
-format = '[[  $time ](fg:text bg:#1E40AF)]($style)'
 
 [line_break]
 disabled = false

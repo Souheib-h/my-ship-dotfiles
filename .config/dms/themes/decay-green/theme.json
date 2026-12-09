@@ -1,0 +1,41 @@
+{
+  "id": "decayGreen",
+  "name": "Decay Green",
+  "version": "0.2.0",
+  "author": "Souheib",
+  "description": "Palette Decay Green reprise du theme HyDE",
+  "dark": {
+    "name": "Decay Green",
+    "matugen_type": "scheme-fidelity",
+    "primary": "#8fccb0",
+    "primaryText": "#13131e",
+    "primaryContainer": "#2a3d36",
+    "secondary": "#92c2e7",
+    "surfaceTint": "#8fccb0",
+    "surface": "#13131e",
+    "surfaceText": "#cbced3",
+    "surfaceVariant": "#1c1e27",
+    "surfaceVariantText": "#a5b6cf",
+    "surfaceContainerLowest": "#0d0f18",
+    "surfaceContainerLow": "#151720",
+    "surfaceContainer": "#181623",
+    "surfaceContainerHigh": "#1a1a25",
+    "surfaceContainerHighest": "#1c1e27",
+    "background": "#13131e",
+    "backgroundText": "#cbced3",
+    "outline": "#2e3040",
+    "error": "#e06c75",
+    "warning": "#ecd3a0",
+    "info": "#93cee9",
+    "accents": {
+      "red": "#e06c75",
+      "orange": "#e9b38f",
+      "yellow": "#ecd3a0",
+      "green": "#8fccb0",
+      "teal": "#93cee9",
+      "blue": "#92c2e7",
+      "purple": "#cc94e9",
+      "pink": "#d4a4f5"
+    }
+  }
+}

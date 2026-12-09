@@ -1,0 +1,181 @@
+{
+  "dmsWindowsFloatingSeeded": [
+    "niri"
+  ],
+  "configVersion": 42,
+  "currentThemeName": "dynamic",
+  "currentThemeCategory": "dynamic",
+  "matugenSpec": "dms",
+  "matugenScheme": "scheme-tonal-spot",
+  "connectedFrameBarStyleBackups": {},
+  "frameEnabled": false,
+  "barConfigs": [
+    {
+      "id": "default",
+      "name": "Main Bar",
+      "enabled": true,
+      "position": 0,
+      "screenPreferences": [
+        "all"
+      ],
+      "showOnLastDisplay": true,
+      "leftWidgets": [
+        "launcherButton",
+        "workspaceSwitcher",
+        "focusedWindow"
+      ],
+      "centerWidgets": [
+        "music",
+        "clock",
+        "weather"
+      ],
+      "rightWidgets": [
+        "systemTray",
+        "clipboard",
+        "cpuUsage",
+        "memUsage",
+        "notificationButton",
+        "battery",
+        "controlCenterButton"
+      ],
+      "spacing": 4,
+      "innerPadding": -2,
+      "barInsetPadding": 4,
+      "barLengthPadding": 0,
+      "barLengthMode": "full",
+      "barLengthPercent": 80,
+      "bottomGap": 0,
+      "attachToScreenEdge": false,
+      "followInterfaceStyle": true,
+      "transparency": 1,
+      "surfaceColor": "default",
+      "surfaceCustomColor": "#6750A4",
+      "widgetFollowInterfaceStyle": false,
+      "widgetTransparency": 1,
+      "squareCorners": false,
+      "noBackground": false,
+      "widgetStyle": "pills",
+      "maximizeWidgetIcons": false,
+      "maximizeWidgetText": false,
+      "widgetPadding": 7,
+      "batteryColorMode": "theme",
+      "gothCornersEnabled": false,
+      "gothCornerRadiusOverride": false,
+      "gothCornerRadiusValue": 12,
+      "borderEnabled": false,
+      "borderColor": "surfaceText",
+      "borderOpacity": 1,
+      "borderThickness": 1,
+      "widgetOutlineEnabled": false,
+      "widgetOutlineColor": "surfaceText",
+      "widgetOutlineOpacity": 1,
+      "widgetOutlineThickness": 1,
+      "fontScale": 1.01,
+      "iconScale": 1,
+      "autoHide": false,
+      "autoHideStrict": false,
+      "autoHideDelay": 250,
+      "showOnWindowsOpen": false,
+      "openOnOverview": false,
+      "visible": true,
+      "popupGapsAuto": true,
+      "popupGapsManual": 4,
+      "maximizeDetection": true,
+      "useOverlayLayer": false,
+      "hideOnFullscreen": false,
+      "scrollEnabled": true,
+      "scrollXBehavior": "focusWindow",
+      "scrollYBehavior": "workspace",
+      "middleClickAction": "none",
+      "rightClickAction": "none",
+      "clickActionFollowMouse": false,
+      "shadowIntensity": 0,
+      "shadowOpacity": 60,
+      "shadowColorMode": "default",
+      "shadowCustomColor": "#000000",
+      "shadowDirectionMode": "inherit",
+      "shadowDirection": "top",
+      "clickThrough": false,
+      "hoverPopouts": true,
+      "hoverPopoutDelay": 51,
+      "dot": false
+    }
+  ],
+  "radiusMode": "fixed",
+  "density": "compact",
+  "radiusStrength": 22,
+  "niriLayoutRadiusOverride": 4,
+  "blurBorderEnabled": true,
+  "blurEnabled": true,
+  "blurBorderSeeded": true,
+  "floatingWindowSyncGlobal": true,
+  "interfaceStyle": "classic",
+  "blurStrength": 35,
+  "fixedRadius": 9,
+  "focusRingWidth": 1.5,
+  "cursorSettings": {
+    "theme": "Sweet-cursors",
+    "size": 24,
+    "niri": {
+      "hideWhenTyping": true,
+      "hideAfterInactiveMs": 0
+    },
+    "hyprland": {
+      "hideOnKeyPress": false,
+      "hideOnTouch": false,
+      "inactiveTimeout": 0,
+      "warpOnMonitorChange": -1
+    },
+    "dwl": {
+      "cursorHideTimeout": 0
+    },
+    "mango": {
+      "cursorHideTimeout": 0
+    }
+  },
+  "terminalsAlwaysDark": true,
+  "iconThemeDark": "BeautySolar",
+  "matugenSourceMode": "dominant",
+  "generateThemeAtStartup": true,
+  "customThemeFile": "/home/darkvador/.config/dms/themes/tokyoNightDark/theme.json",
+  "niriLayoutGapsOverride": -1,
+  "niriLayoutBorderSize": 1,
+  "closeNiriOverviewOnWindowFocus": true,
+  "springBounce": 0,
+  "motionEffect": 3,
+  "reduceMotion": false,
+  "enableRippleEffects": false,
+  "textRenderQuality": 3,
+  "textRenderType": 2,
+  "mouseAccelSpeed": 0.3,
+  "mouseScrollFactor": 1.9,
+  "touchpadAccelSpeed": 0.3,
+  "touchpadScrollFactor": 1.5,
+  "focusFollowsMouse": 1,
+  "matugenSeedColor": "",
+  "widgetColorMode": "colorful",
+  "builtInPluginSettings": {
+    "dms_qr_generator": {
+      "trigger": "qrg"
+    },
+    "dms_power": {
+      "trigger": "pw"
+    },
+    "dms_clipboard_search": {
+      "trigger": "cb"
+    },
+    "dms_settings_search": {
+      "trigger": "?"
+    }
+  },
+  "launcherStyle": "spotlight",
+  "niriOverviewLauncherStyle": "full",
+  "dankLauncherV2Size": "compact",
+  "appLauncherGridColumns": 4,
+  "spotlightSectionViewModes": {
+    "apps": "grid"
+  },
+  "rememberLastQuery": true,
+  "launcherEnterAction": "launch",
+  "terminalOpacity": 68
+}

@@ -358,7 +358,7 @@ binds {
     Mod+D hotkey-overlay-title="DeaDBeeF" { spawn "deadbeef"; }
     Mod+A hotkey-overlay-title="Elisa" { spawn "elisa"; }
     Mod+T hotkey-overlay-title="Timeshift" { spawn "timeshift-launcher"; }
-    Alt+Space hotkey-overlay-title="virt-manager" { spawn "virt-manager"; }
+    Mod+Shift+M hotkey-overlay-title="virt-manager" { spawn "virt-manager"; }
     Mod+Space hotkey-overlay-title="Lanceur DMS" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
 
     // ===== Habitudes KDE =====
@@ -658,6 +658,7 @@ window-rule {
 // Theme des applications Qt (Dolphin...) sous niri uniquement
 environment {
     QT_QPA_PLATFORMTHEME "qt6ct"
+    QML_DISABLE_DISTANCE_FIELD "1"
 }
 
 

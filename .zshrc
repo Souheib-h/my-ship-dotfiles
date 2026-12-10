@@ -114,11 +114,9 @@ alias l.2='eza -al --color=always --group-directories-first --icons=auto ../../'
 alias l.3='eza -al --color=always --group-directories-first --icons=auto ../../../'
 alias lsf='ls -lhF --icons=auto'
 compdef eza=ls
-
 # ── Utilitaires généraux ─────────────────────────────────────────────────
 alias f='fastfetch'
 alias s='sudo su '
-alias ss='sudo su -'
 alias b='btop'
 alias x='exit'
 alias t='tmux'
@@ -178,3 +176,13 @@ export PATH="$PATH:$HOME/.local/lib/hyde"
 setopt interactive_comments
 export HYPRLAND_CONFIG="$HOME/.local/share/hypr/hyde.lua"
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+alias ctfp='bash ~/ctf-prep/tools/progress.sh'
+eval "$(zoxide init zsh)"
+
+# Hedal Cloud : démo K3s
+export KUBECONFIG=~/.kube/hedal-demo.yaml
+occ() { kubectl exec -n hedal deploy/nextcloud -c nextcloud -- su -s /bin/sh www-data -c "php /var/www/html/occ $*" }
+cap() {
+  local f="$HOME/Lab/hedal-cloud-k3s/docs/$1"
+  mkdir -p "${f:h}" && grim -g "$(slurp)" "$f" && echo "✓ $f"
+}

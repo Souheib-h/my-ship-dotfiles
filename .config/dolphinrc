@@ -1,5 +1,8 @@
 MenuBar=Disabled
 
+[DetailsMode]
+PreviewSize=64
+
 [ExtractDialog]
 1920x1200 screen: Height=600
 1920x1200 screen: Width=1244

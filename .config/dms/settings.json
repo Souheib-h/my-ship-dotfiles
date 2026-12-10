@@ -5,7 +5,7 @@
   "configVersion": 42,
   "currentThemeName": "dynamic",
   "currentThemeCategory": "dynamic",
-  "matugenSpec": "dms",
+  "matugenSpec": "2025",
   "matugenScheme": "scheme-tonal-spot",
   "connectedFrameBarStyleBackups": {},
   "frameEnabled": false,
@@ -20,46 +20,85 @@
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
-        "launcherButton",
-        "workspaceSwitcher",
-        "focusedWindow"
+        {
+          "id": "launcherButton",
+          "enabled": true
+        },
+        {
+          "id": "workspaceSwitcher",
+          "enabled": true
+        },
+        {
+          "id": "cpuUsage",
+          "enabled": true
+        },
+        {
+          "id": "privacyIndicator",
+          "enabled": true
+        },
+        {
+          "id": "focusedWindow",
+          "enabled": true
+        }
       ],
       "centerWidgets": [
-        "music",
-        "clock",
-        "weather"
+        {
+          "id": "clock",
+          "enabled": true
+        },
+        {
+          "id": "music",
+          "enabled": true
+        },
+        {
+          "id": "dankPomodoroTimer",
+          "enabled": true
+        }
       ],
       "rightWidgets": [
-        "systemTray",
-        "clipboard",
-        "cpuUsage",
-        "memUsage",
-        "notificationButton",
-        "battery",
-        "controlCenterButton"
+        {
+          "id": "clipboard",
+          "enabled": true
+        },
+        {
+          "id": "notificationButton",
+          "enabled": true
+        },
+        {
+          "id": "systemTray",
+          "enabled": true
+        },
+        {
+          "id": "battery",
+          "enabled": true
+        },
+        {
+          "id": "controlCenterButton",
+          "enabled": true
+        }
       ],
       "spacing": 4,
-      "innerPadding": -2,
-      "barInsetPadding": 4,
+      "innerPadding": 0,
+      "barInsetPadding": -1,
       "barLengthPadding": 0,
       "barLengthMode": "full",
       "barLengthPercent": 80,
       "bottomGap": 0,
-      "attachToScreenEdge": false,
+      "attachToScreenEdge": true,
       "followInterfaceStyle": true,
       "transparency": 1,
       "surfaceColor": "default",
       "surfaceCustomColor": "#6750A4",
-      "widgetFollowInterfaceStyle": false,
+      "widgetFollowInterfaceStyle": true,
       "widgetTransparency": 1,
       "squareCorners": false,
       "noBackground": false,
       "widgetStyle": "pills",
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
-      "widgetPadding": 7,
+      "widgetPadding": 8,
       "batteryColorMode": "theme",
-      "gothCornersEnabled": false,
+      "gothCornersEnabled": true,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
       "borderEnabled": false,
@@ -70,7 +109,7 @@
       "widgetOutlineColor": "surfaceText",
       "widgetOutlineOpacity": 1,
       "widgetOutlineThickness": 1,
-      "fontScale": 1.01,
+      "fontScale": 1,
       "iconScale": 1,
       "autoHide": false,
       "autoHideStrict": false,
@@ -97,20 +136,21 @@
       "shadowDirection": "top",
       "clickThrough": false,
       "hoverPopouts": true,
-      "hoverPopoutDelay": 51,
-      "dot": false
+      "hoverPopoutDelay": 150,
+      "dot": false,
+      "island": false
     }
   ],
-  "radiusMode": "fixed",
-  "density": "compact",
-  "radiusStrength": 22,
-  "niriLayoutRadiusOverride": 4,
+  "radiusMode": "scale",
+  "density": "comfortable",
+  "radiusStrength": 50,
+  "niriLayoutRadiusOverride": 5,
   "blurBorderEnabled": true,
   "blurEnabled": true,
   "blurBorderSeeded": true,
   "floatingWindowSyncGlobal": true,
   "interfaceStyle": "classic",
-  "blurStrength": 35,
+  "blurStrength": 0,
   "fixedRadius": 9,
   "focusRingWidth": 1.5,
   "cursorSettings": {
@@ -137,22 +177,22 @@
   "iconThemeDark": "BeautySolar",
   "matugenSourceMode": "dominant",
   "generateThemeAtStartup": true,
-  "customThemeFile": "/home/darkvador/.config/dms/themes/tokyoNightDark/theme.json",
-  "niriLayoutGapsOverride": -1,
+  "customThemeFile": "/home/darkvador/.config/dms/themes/decay-green/theme.json",
+  "niriLayoutGapsOverride": 5,
   "niriLayoutBorderSize": 1,
   "closeNiriOverviewOnWindowFocus": true,
   "springBounce": 0,
-  "motionEffect": 3,
+  "motionEffect": 0,
   "reduceMotion": false,
-  "enableRippleEffects": false,
-  "textRenderQuality": 3,
-  "textRenderType": 2,
+  "enableRippleEffects": true,
+  "textRenderQuality": 0,
+  "textRenderType": 0,
   "mouseAccelSpeed": 0.3,
   "mouseScrollFactor": 1.9,
-  "touchpadAccelSpeed": 0.3,
+  "touchpadAccelSpeed": 0.5,
   "touchpadScrollFactor": 1.5,
   "focusFollowsMouse": 1,
-  "matugenSeedColor": "",
+  "matugenSeedColor": "#0e141c",
   "widgetColorMode": "colorful",
   "builtInPluginSettings": {
     "dms_qr_generator": {
@@ -166,6 +206,9 @@
     },
     "dms_settings_search": {
       "trigger": "?"
+    },
+    "dms_colorpicker": {
+      "enabled": false
     }
   },
   "launcherStyle": "spotlight",
@@ -177,5 +220,195 @@
   },
   "rememberLastQuery": true,
   "launcherEnterAction": "launch",
-  "terminalOpacity": 68
+  "terminalOpacity": 68,
+  "popupTransparency": 0.83,
+  "foregroundLayerTransparency": 1,
+  "blurBorderOpacity": 0.35,
+  "appDrawerSectionViewModes": {
+    "apps": "grid"
+  },
+  "clipboardSize": "micro",
+  "sectionDividerOpacity": 0.1,
+  "fontFamily": "Google Sans Flex",
+  "fontWeight": 600,
+  "fontScale": 1,
+  "dankLauncherV2ShowSourceBadges": false,
+  "modalDarkenBackground": false,
+  "dankLauncherV2ShowFooter": false,
+  "sortAppsAlphabetically": true,
+  "osdAlwaysShowValue": true,
+  "dashCards": [
+    {
+      "id": "clock",
+      "w": 2,
+      "h": 1,
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "weather",
+      "w": 1,
+      "h": 1,
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "notifications",
+      "w": 3,
+      "h": 3,
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "calendar",
+      "w": 3,
+      "h": 3,
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "media",
+      "w": 3,
+      "h": 1,
+      "col": 3,
+      "row": 0
+    }
+  ],
+  "dashOptions": {
+    "overview": {
+      "panelRows": 4
+    }
+  },
+  "useSystemSoundTheme": true,
+  "soundsEnabled": false,
+  "controlCenterColumns": 5,
+  "controlCenterWidgets": [
+    {
+      "id": "user",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 0,
+      "row": 0,
+      "background": true,
+      "hostname": true,
+      "compositor": true,
+      "uptime": true,
+      "badge": true
+    },
+    {
+      "id": "volumeSlider",
+      "enabled": true,
+      "w": 5,
+      "h": 1,
+      "small": true,
+      "col": 0,
+      "row": 3
+    },
+    {
+      "id": "audioOutput",
+      "enabled": true,
+      "w": 5,
+      "h": 1,
+      "col": 0,
+      "row": 4,
+      "small": true
+    },
+    {
+      "id": "audioInput",
+      "enabled": true,
+      "w": 5,
+      "h": 1,
+      "col": 0,
+      "row": 5,
+      "small": true
+    },
+    {
+      "id": "brightnessSlider",
+      "enabled": true,
+      "w": 5,
+      "h": 1,
+      "small": true,
+      "instanceId": "mxg8yhkv00a62m3g3r7m5rg6ti2nnvu0",
+      "deviceName": "",
+      "col": 0,
+      "row": 2
+    },
+    {
+      "id": "quickTiles",
+      "enabled": true,
+      "w": 5,
+      "h": 1,
+      "instanceId": "mxg9erqvxolymhrhnmr",
+      "col": 0,
+      "row": 1,
+      "small": false,
+      "background": true
+    },
+    {
+      "id": "wifi",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "group": "mxg9erqvxolymhrhnmr"
+    },
+    {
+      "id": "builtin_vpn",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "group": "mxg9erqvxolymhrhnmr"
+    },
+    {
+      "id": "bluetooth",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "group": "mxg9erqvxolymhrhnmr"
+    },
+    {
+      "id": "builtin_cups",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "group": "mxg9erqvxolymhrhnmr"
+    },
+    {
+      "id": "power",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "group": "mxg9erqvxolymhrhnmr"
+    },
+    {
+      "id": "edit",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "group": "mxg9erqvxolymhrhnmr"
+    },
+    {
+      "id": "lock",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": true,
+      "group": "mxg9erqvxolymhrhnmr"
+    },
+    {
+      "id": "settings",
+      "enabled": true,
+      "w": 1,
+      "h": 1,
+      "small": false,
+      "col": 4,
+      "row": 0
+    }
+  ]
 }

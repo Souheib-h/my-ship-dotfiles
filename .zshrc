@@ -171,10 +171,8 @@ if command -v tmux >/dev/null 2>&1 && [ -z "$TMUX" ] && [ "$TERM_PROGRAM" != "vs
 fi
 
 # HyDE helpers (were in ~/.config/zsh/user.zsh)
-export PATH="$PATH:$HOME/.local/lib/hyde"
 [[ -f ~/.config/dconf/profile/hyde_hyprland ]] || { mkdir -p ~/.config/dconf/profile; echo "user-db:user" > ~/.config/dconf/profile/hyde_hyprland; }
 setopt interactive_comments
-export HYPRLAND_CONFIG="$HOME/.local/share/hypr/hyde.lua"
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 alias ctfp='bash ~/ctf-prep/tools/progress.sh'
 eval "$(zoxide init zsh)"

@@ -22,8 +22,8 @@ Le chiffrement du disque (LUKS2, Secure Boot, TPM2 + PIN) est documenté à part
 1. Installer Arch, paru et les paquets (`system-scripts/GUIDE.md`, sections 1 à 3).
 2. Restaurer les dotfiles et les fichiers système :
 ```bash
-git clone --bare git@github.com:Souheib-h/my-ship-dotfiles.git ~/.dotfiles
-bash <(git --git-dir=$HOME/.dotfiles show main:system-scripts/install.sh) git@github.com:Souheib-h/my-ship-dotfiles.git
+git clone --bare https://github.com/Souheib-h/my-ship-dotfiles.git ~/.dotfiles
+bash <(git --git-dir=$HOME/.dotfiles show main:system-scripts/install.sh) https://github.com/Souheib-h/my-ship-dotfiles.git
 ```
 3. Se déconnecter, ouvrir la session **niri** dans SDDM, puis lancer `~/system-scripts/niri-check.sh`.
 

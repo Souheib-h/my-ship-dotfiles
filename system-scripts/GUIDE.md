@@ -196,6 +196,8 @@ sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/orbital
 
 Côté session, niri déclenche aussi le verrouillage de DMS à la fermeture du couvercle (`switch-events { lid-close { spawn "dms" "ipc" "call" "lock" "lock"; } }` dans `config.kdl`).
 
+Côté session, niri déclenche aussi le verrouillage de DMS à la fermeture du couvercle (`switch-events { lid-close { spawn "dms" "ipc" "call" "lock" "lock"; } }` dans `config.kdl`).
+
 ## 9. Apps GTK lancées en root (Timeshift, virt-manager)
 
 ```bash

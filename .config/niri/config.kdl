@@ -543,3 +543,7 @@ binds {
 overview {
     backdrop-color "#13131e"
 }
+
+switch-events {
+    lid-close { spawn "dms" "ipc" "call" "lock" "lock"; }
+}

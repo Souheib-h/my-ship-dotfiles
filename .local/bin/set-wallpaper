@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-# set-wallpaper <image> : copy into the current HyDE theme and apply it
-img="$1"; [ -f "$img" ] || exit 1
-theme=$(sed -n 's/^HYDE_THEME="\(.*\)"/\1/p' ~/.local/state/hyde/staterc)
-dir="$HOME/.config/hyde/themes/$theme/wallpapers"
-mkdir -p "$dir"
-cp -n "$img" "$dir/"
-awww img "$dir/$(basename "$img")" --transition-type grow
-notify-send -i preferences-desktop-wallpaper "Wallpaper" "$(basename "$img")"

@@ -1,8 +1,0 @@
-#!/bin/sh
-# re-apply the luarocks 3.13 fetch.lua nil-name fix (no-op if already fixed upstream)
-for F in /usr/share/lua/*/luarocks/fetch.lua; do
-    grep -q 'local name, _, _, from_cache = fs.download(try_url' "$F" || continue
-    sed -i -e 's/local name, _, _, from_cache = fs.download(try_url, filename, cache)/local name, derr, _, from_cache = fs.download(try_url, filename, cache)/' \
-           -e 's/err = err .. name .. "\\n"/err = err .. tostring(derr) .. "\\n"/' "$F"
-    echo "luarocks-fetch-fix: patched $F"
-done

@@ -170,8 +170,6 @@ if command -v tmux >/dev/null 2>&1 && [ -z "$TMUX" ] && [ "$TERM_PROGRAM" != "vs
     tmux attach -t Default
 fi
 
-# HyDE helpers (were in ~/.config/zsh/user.zsh)
-[[ -f ~/.config/dconf/profile/hyde_hyprland ]] || { mkdir -p ~/.config/dconf/profile; echo "user-db:user" > ~/.config/dconf/profile/hyde_hyprland; }
 setopt interactive_comments
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 alias ctfp='bash ~/ctf-prep/tools/progress.sh'

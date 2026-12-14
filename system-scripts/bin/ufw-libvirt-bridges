@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# ufw-libvirt-bridges : autorise le DHCP et la sortie des VM sur chaque bridge libvirt.
+# ufw refuse par défaut le trafic entrant et routé, ce qui coupe le réseau des VM.
+# À relancer après avoir recréé ou ajouté un réseau libvirt. Sans effet sur une règle déjà présente.
+set -euo pipefail
+bridges=$(ip -br link | awk '/^virbr/{print $1}')
+if [ -z "$bridges" ]; then
+    echo "Aucun bridge virbr* : démarrer les réseaux libvirt d'abord (virsh net-start ...)."
+    exit 0
+fi
+for b in $bridges; do
+    sudo ufw allow in on "$b" >/dev/null
+    sudo ufw route allow in on "$b" >/dev/null
+    echo "ufw : $b autorisé"
+done

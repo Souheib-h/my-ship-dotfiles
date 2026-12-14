@@ -16,9 +16,9 @@ alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
 - `.config/niri/config.kdl` : la config de niri. Les fichiers `niri/dms/*.kdl` ne sont pas suivis, DMS les régénère tout seul.
 - `.config/dms/` : les réglages de DMS et mon thème Decay Green (repris de HyDE).
-- Le thème : icônes BeautySolar, curseur Sweet, qt6ct, fontconfig.
+- Le thème : icônes BeautySolar, curseur Sweet, Kvantum, qt5ct et qt6ct, fontconfig.
 - Ce qu'il a fallu ajuster pour que niri se comporte bien : portails XDG, applets au démarrage, applications par défaut.
-- Le terminal : zsh, starship, tmux, kitty, Neovim (LazyVim).
+- Le terminal : zsh, starship, tmux, kitty, Neovim (LazyVim), fastfetch.
 - `system-scripts/` : le guide de remontage, le script de restauration, les listes de paquets et un petit diagnostic.
 
 ## Si je dois tout réinstaller
@@ -29,7 +29,8 @@ alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 git clone --bare https://github.com/Souheib-h/my-ship-dotfiles.git ~/.dotfiles
 bash <(git --git-dir=$HOME/.dotfiles show main:system-scripts/install.sh) https://github.com/Souheib-h/my-ship-dotfiles.git
 ```
-3. Me déconnecter, choisir niri dans SDDM, puis lancer `~/system-scripts/niri-check.sh`.
+3. Faire ce qui reste à la main : chiffrement, plugins DMS, secrets, VM. La liste est à la fin du guide.
+4. Me déconnecter, choisir niri dans SDDM, puis lancer `~/system-scripts/niri-check.sh`.
 
 ## Au quotidien
 

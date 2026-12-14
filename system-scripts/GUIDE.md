@@ -108,7 +108,7 @@ Je n'avais aucune envie de réapprendre mes réflexes, alors j'ai gardé les tou
 
 | Touches | Ce que ça fait |
 |---|---|
-| `Mod+X/E/Z/B/F/C/N/D/A/T/O/S/I` | kitty, Dolphin, Zen, Vivaldi, Firefox, VS Code, nvim, DeaDBeeF, Elisa, Timeshift, Obsidian, Spotify, paramètres |
+| `Mod+X/E/Z/B/C/N/D/T/O/S/I` | kitty, Dolphin, Zen, Vivaldi, VS Code, nvim, DeaDBeeF, Timeshift, Obsidian, Spotify, paramètres |
 | `Alt+Space` | virt-manager |
 | `Mod+Space`, `Alt+F1` | le lanceur de DMS |
 | `Mod+V`, `Mod+L` | presse-papiers et verrouillage, via DMS |
@@ -119,6 +119,8 @@ Je n'avais aucune envie de réapprendre mes réflexes, alors j'ai gardé les tou
 | `Mod+Shift+H/J/K/L`, `Mod+Ctrl+H/J/K/L` | déplacer et redimensionner, comme avec Krohnkite |
 | `Mod+1..9`, `Mod+Ctrl+1..9`, `Mod+Ctrl+↑/↓` | workspaces, comme sous KDE |
 | `Mod+Alt+L/K` | disposition du clavier |
+
+J'ai retiré les raccourcis qui lançaient des applications que je n'ai plus (Firefox, Elisa, Orca) : un raccourci vers une app absente ne fait rien, sans aucun message.
 
 Deux choses que j'ai apprises en route. D'abord, niri ignore l'ordre des modificateurs : `Mod+Shift+Ctrl+X` et `Mod+Ctrl+Shift+X` sont le même raccourci, et `niri validate` refuse le doublon. Ensuite, ouvrir la vue d'ensemble avec Super tout seul (`Mod { release { toggle-overview; }; }`) n'existe pas encore dans niri 26.04, ça répond `invalid key: Mod`. À retenter à la prochaine version.
 
@@ -139,9 +141,11 @@ python -m json.tool "$f.tmp" > /dev/null && mv "$f.tmp" "$f"
 Le reste :
 
 - Icônes BeautySolar et curseur Sweet (taille 24), suivis dans le dépôt. Je choisis aussi Sweet comme curseur dans les paramètres de Plasma : Plasma réécrit `~/.config/gtk-3.0/settings.ini`, et c'est ce qui aligne le curseur des apps GTK.
-- Kvantum pour Qt, dans qt6ct sous niri et dans Plasma (`kvantum-dark`). C'est pour ça que je garde `kvantum` et `kvantum-qt5`.
+- Kvantum pour Qt, avec le thème Sweet-Ambar-Blue (suivi dans `.config/Kvantum/`), dans qt6ct sous niri et dans Plasma (`kvantum-dark`). C'est pour ça que je garde `kvantum` et `kvantum-qt5`. qt5ct et qt6ct utilisent les mêmes polices que le reste : Noto Sans 10 et JetBrainsMono Nerd Font Mono.
+- qt6ct pointe sur `~/.local/share/color-schemes/DankMatugen.colors`. Ce fichier n'est pas dans le dépôt : DMS le génère à partir de mon thème au premier lancement.
 - Decay-Green pour GTK. Je garde tous mes thèmes GTK dans `~/.themes` et `~/.local/share/themes`, et j'en change avec `nwg-look` sous niri.
 - `~/.config/fontconfig/fonts.conf` active l'anticrénelage sous-pixel. Pour vérifier : `fc-match -v "JetBrainsMono Nerd Font" | grep rgba` doit répondre `1`.
+- fastfetch affiche une image de `~/.config/fastfetch/logo/` (protocole graphique de kitty). Avant, c'était `hyde-shell` qui choisissait le logo. Pour en changer, je modifie `source` dans `.config/fastfetch/config.jsonc`.
 - Je laisse « Apply GTK/Qt colors » désactivé dans DMS : il écrit dans `~/.config/gtk-3.0` et `gtk-4.0`, que Plasma lit aussi.
 
 ### 6.5. Portails XDG
@@ -218,6 +222,8 @@ dms restart
 
 Si ça tourne mal : `mv "$f.bak" "$f" && dms restart`. Un serveur tapé à la main qui n'est pas dans la liste part dans l'historique du plugin, que je vide avec le bouton *Clear Host History*.
 
+DMS tient à jour `~/.config/dms/plugins.lock.json` avec la liste des plugins installés et leur version exacte. Celui-là est dans le dépôt : il sert de liste de référence pour savoir quoi réinstaller.
+
 Je ne mets pas `plugin_settings.json` dans ce dépôt : il contient la liste de mes serveurs, et le dépôt est public.
 
 Sur une installation neuve, ni les plugins ni leurs réglages ne reviennent avec les dotfiles. Je les réinstalle depuis Settings → Plugins, je refais les réglages du tableau, puis je relance le bloc SSH ci-dessus. Seul le script `vm-console` revient tout seul, avec le dépôt.
@@ -236,7 +242,9 @@ sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/orbital
 
 SDDM lit `/etc/sddm.conf` puis les fichiers de `/etc/sddm.conf.d/` par ordre alphabétique, et c'est le dernier `Current=` qui gagne. Si le clavier virtuel s'affiche tout seul à la connexion, je vide `InputMethod=` dans le fichier de `/etc/sddm.conf.d/` qui le définit.
 
-Comme le disque demande déjà mon PIN TPM au démarrage, SDDM me connecte directement à niri (`[Autologin]`, `Session=niri`). C'est DMS qui verrouille ensuite, quand je ferme le couvercle ou après un moment d'inactivité.
+Comme le disque demande déjà mon PIN TPM au démarrage, SDDM me connecte directement à niri. C'est DMS qui verrouille ensuite, quand je ferme le couvercle ou après un moment d'inactivité.
+
+Les deux fichiers de config sont dans `system-scripts/sddm/` et `install.sh` les copie dans `/etc/sddm.conf.d/` : `theme.conf` (thème orbital, curseur Sweet) et `zz-autologin.conf` (connexion directe à niri). Plasma écrit aussi un `kde_settings.conf` avec son propre thème, mais il est lu en premier, donc `theme.conf` passe après et gagne. Seul `./sddm.sh` reste à lancer à la main, c'est lui qui installe les fichiers du thème.
 
 ## 8. Couvercle fermé : verrouiller sans mettre en veille
 
@@ -246,7 +254,7 @@ niri fait aussi sa part : il appelle le verrouillage de DMS à la fermeture du c
 
 ## 9. Les apps GTK lancées en root
 
-Timeshift et virt-manager s'ouvraient en thème clair parce que root n'avait pas accès à mes thèmes. Des liens symboliques règlent ça :
+Timeshift et virt-manager s'ouvraient en thème clair parce que root n'avait pas accès à mes thèmes. Des liens symboliques règlent ça, et `install.sh` les crée tout seul. Pour mémoire :
 
 ```bash
 sudo mkdir -p /root/.config/gtk-3.0 /root/.local/share
@@ -267,12 +275,7 @@ sudo usermod -aG libvirt $USER     # puis se reconnecter
 sudo systemctl enable --now libvirtd
 ```
 
-Après chaque réinstallation, mes VM n'avaient plus de réseau. C'est ufw : il refuse par défaut le trafic entrant et routé, donc il bloque le DHCP et la sortie des VM. Il faut deux règles par bridge `virbrN` :
-
-```bash
-sudo ufw allow in on virbrN
-sudo ufw route allow in on virbrN
-```
+Après chaque réinstallation, mes VM n'avaient plus de réseau. C'est ufw : il refuse par défaut le trafic entrant et routé, donc il bloque le DHCP et la sortie des VM. Il faut deux règles par bridge (`ufw allow in on virbrN` et `ufw route allow in on virbrN`). `system-scripts/bin/ufw-libvirt-bridges` les crée pour tous les bridges `virbr*` présents. `install.sh` le lance, mais sur une machine neuve les bridges n'existent pas encore : je le relance après avoir remis mes réseaux libvirt.
 
 Pour remettre des VM à partir de leurs XML exportés (`virsh dumpxml` et `net-dumpxml`) :
 
@@ -300,6 +303,34 @@ DMS laisse une copie `config.kdl.backup*` à chaque fois qu'il modifie `config.k
 
 ---
 
+## Ce que fait install.sh, et ce qui reste à la main
+
+`install.sh` se relance sans risque, chaque étape vérifie ce qui est déjà fait. Il s'occupe de :
+
+- récupérer les dotfiles (et mettre de côté les fichiers qui gênent) ;
+- copier les fichiers système : couvercle (logind), thème et connexion automatique de SDDM ;
+- activer les services : NetworkManager, bluetooth, cups, docker, libvirtd, sddm, ufw, cronie, avahi, lm_sensors ;
+- m'ajouter aux groupes `libvirt`, `docker` et `uucp` ;
+- régler ufw (refus par défaut en entrée et en routage) et ouvrir les bridges libvirt existants ;
+- désactiver `dms.service`, recharger systemd (masque du portail GNOME), générer les menus KDE ;
+- créer les liens de thèmes pour root ;
+- installer tpm et les plugins tmux ;
+- ajouter les exclusions Timeshift, si Timeshift est déjà configuré.
+
+Ce que je fais à la main, parce que ça demande un choix, un secret ou une interface graphique :
+
+| Quoi | Pourquoi ce n'est pas automatique | Où c'est expliqué |
+|---|---|---|
+| Chiffrement, Secure Boot, TPM | demande mes phrases de passe et le BIOS | dépôt `arch-encrypt-in-place` |
+| Premier réglage de Timeshift | assistant graphique, choix de la partition | section 4 |
+| Fichiers du thème SDDM | `./sddm.sh` pose des questions | section 7 |
+| Plugins DMS et leurs réglages | ils s'installent depuis DMS, la liste des serveurs SSH n'est pas publique | section 6.9 |
+| Curseur Sweet dans Plasma | réglage graphique de Plasma | section 6.4 |
+| `~/.ssh`, `~/.kube`, clés GPG | ce sont des secrets, ils ne vont pas sur GitHub | Bitwarden et sauvegarde Borg |
+| Mes VM et leurs réseaux | les XML viennent de ma sauvegarde | section 10 |
+
+---
+
 ## Ce qui m'a fait perdre du temps
 
 | Ce que je voyais | La cause | Ce qui a réglé le problème |
@@ -314,5 +345,6 @@ DMS laisse une copie `config.kdl.backup*` à chaque fois qu'il modifie `config.k
 | « Ouvrir avec » vide dans Dolphin | menus KDE jamais générés hors de Plasma | `kbuildsycoca6` avec `XDG_MENU_PREFIX=arch-` (6.7) |
 | Le curseur change au survol des apps GTK | `gtk-3.0/settings.ini` resté sur Breeze | Sweet dans les paramètres de Plasma (6.4) |
 | Timeshift et virt-manager en thème clair | root n'a pas accès à mes thèmes | liens vers `/root` (9) |
-| Les VM sans réseau après une réinstallation | ufw bloque les bridges libvirt | `allow` et `route allow` par bridge (10) |
+| Les VM sans réseau après une réinstallation | ufw bloque les bridges libvirt | `ufw-libvirt-bridges` (10) |
+| Un raccourci qui ne fait rien | il lance une application désinstallée | retirer le raccourci (6.3) |
 | Des instantanés Timeshift deux fois plus gros après un déplacement | `rsync` sans `-H` | `rsync -aH` (4) |

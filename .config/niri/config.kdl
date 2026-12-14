@@ -318,12 +318,9 @@ window-rule {
     default-column-width {}
 }
 
-// Open the Firefox picture-in-picture player as floating by default.
+// Lecteur Picture-in-Picture de Zen (et de Firefox) en flottant.
 window-rule {
-    // This app-id regular expression will work for both:
-    // - host Firefox (app-id is "firefox")
-    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"^(zen|firefox|org\.mozilla\.firefox)$"# title="^Picture-in-Picture$"
     open-floating true
 }
 
@@ -378,11 +375,9 @@ binds {
     Mod+E hotkey-overlay-title="Fichiers" { spawn "dolphin"; }
     Mod+Z hotkey-overlay-title="Zen" { spawn "zen-browser"; }
     Mod+B hotkey-overlay-title="Vivaldi" { spawn "vivaldi"; }
-    Mod+F hotkey-overlay-title="Firefox" { spawn "firefox"; }
     Mod+C hotkey-overlay-title="VS Code" { spawn "code"; }
     Mod+N hotkey-overlay-title="Neovim" { spawn "kitty" "-e" "nvim"; }
     Mod+D hotkey-overlay-title="DeaDBeeF" { spawn "deadbeef"; }
-    Mod+A hotkey-overlay-title="Elisa" { spawn "elisa"; }
     Mod+T hotkey-overlay-title="Timeshift" { spawn "timeshift-launcher"; }
     Mod+O hotkey-overlay-title="Obsidian" { spawn "obsidian"; }
     Mod+S hotkey-overlay-title="Spotify" { spawn "spotify"; }
@@ -525,7 +520,6 @@ binds {
     Ctrl+Alt+Delete { quit; }
     Mod+Shift+P { power-off-monitors; }
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
     // ===== Multimedia =====
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }

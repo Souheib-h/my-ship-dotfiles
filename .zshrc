@@ -14,7 +14,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Kubernetes
 export KUBE_EDITOR=nvim
-export KUBECONFIG=~/.kube/config
 
 # ── Zinit (plugin manager) ──────────────────────────────────────────────
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
@@ -159,7 +158,6 @@ alias monitoring-start="for vm in Loki-srv  Ansible-srv Zabbix-srv Wazuh-srv Pro
 alias monitoring-stop="for vm in Loki-srv Ansible-srv Zabbix-srv Wazuh-srv Prometheus-srv Grafana-srv; do sudo virsh shutdown \$vm; done"
 
 # ── Divers / scripts perso ───────────────────────────────────────────────
-alias vms-migrate="$HOME/scripts/vms/Vms-migration.sh"
 
 # ── Session tmux automatique (sauf VSCode) ──────────────────────────────
 if command -v tmux >/dev/null 2>&1 && [ -z "$TMUX" ] && [ "$TERM_PROGRAM" != "vscode" ]; then

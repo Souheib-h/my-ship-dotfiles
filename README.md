@@ -1,38 +1,44 @@
 # My-ship dotfiles
 
-Arch Linux sur un ThinkPad E14 Gen 5 : **niri + Dux Shell (DMS)** au quotidien, **KDE Plasma** en session de secours.
-Dépôt bare : l'arbre de travail est `$HOME`, on s'en sert via l'alias `dot`.
+Les fichiers de config de mon portable, un ThinkPad E14 Gen 5 sous Arch Linux. Au quotidien je suis sur niri avec Dux Shell (DMS), et je garde Plasma installé pour les jours où quelque chose casse.
 
-Le chiffrement du disque (LUKS2, Secure Boot, TPM2 + PIN) est documenté à part, dans le dépôt `arch-encrypt-in-place`.
+Avant ça, j'ai passé plusieurs mois sur Hyprland avec HyDE. Ça marchait, mais presque chaque mise à jour changeait la façon de configurer un truc, et je passais plus de temps à réparer mon bureau qu'à m'en servir. Avec niri et DMS, je règle une fois et je n'y touche plus.
 
-## Contenu
+Le chiffrement du disque (LUKS2, Secure Boot, TPM2 avec PIN) a son propre dépôt : `arch-encrypt-in-place`.
 
-| Domaine | Fichiers |
-|---|---|
-| Bureau niri | `.config/niri/config.kdl` (les fichiers `niri/dms/*.kdl` sont générés par DMS, non suivis) |
-| Shell DMS | `.config/dms/settings.json`, `.config/dms/themes/decay-green/theme.json` |
-| Thème | `.local/share/icons/BeautySolar`, `.icons/Sweet-cursors`, `.config/qt6ct/qt6ct.conf`, `.config/fontconfig/fonts.conf` |
-| Portails et démarrage | `.config/xdg-desktop-portal/niri-portals.conf`, `.config/systemd/user/xdg-desktop-portal-gnome.service` (masque), `.config/autostart/` |
-| Terminal et shell | `.zshrc`, `.zshenv`, `.config/starship.toml`, `.config/tmux/`, `.config/kitty/`, `.config/nvim/` (LazyVim) |
-| Applications | `.config/dolphinrc`, `.config/mimeapps.list`, `.vscode/argv.json` |
-| Système | `system-scripts/` (guide, install, listes de paquets, logind, diagnostic) |
+## Ce qu'il y a dedans
 
-## Restaurer sur une installation neuve
+C'est un dépôt bare : le dossier de travail, c'est directement mon `$HOME`. Je le manipule avec un alias :
 
-1. Installer Arch, paru et les paquets (`system-scripts/GUIDE.md`, sections 1 à 3).
-2. Restaurer les dotfiles et les fichiers système :
+```bash
+alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+```
+
+- `.config/niri/config.kdl` : la config de niri. Les fichiers `niri/dms/*.kdl` ne sont pas suivis, DMS les régénère tout seul.
+- `.config/dms/` : les réglages de DMS et mon thème Decay Green (repris de HyDE).
+- Le thème : icônes BeautySolar, curseur Sweet, qt6ct, fontconfig.
+- Ce qu'il a fallu ajuster pour que niri se comporte bien : portails XDG, applets au démarrage, applications par défaut.
+- Le terminal : zsh, starship, tmux, kitty, Neovim (LazyVim).
+- `system-scripts/` : le guide de remontage, le script de restauration, les listes de paquets et un petit diagnostic.
+
+## Si je dois tout réinstaller
+
+1. Installer Arch, paru et les paquets : sections 1 à 3 de `system-scripts/GUIDE.md`.
+2. Récupérer les dotfiles :
 ```bash
 git clone --bare https://github.com/Souheib-h/my-ship-dotfiles.git ~/.dotfiles
 bash <(git --git-dir=$HOME/.dotfiles show main:system-scripts/install.sh) https://github.com/Souheib-h/my-ship-dotfiles.git
 ```
-3. Se déconnecter, ouvrir la session **niri** dans SDDM, puis lancer `~/system-scripts/niri-check.sh`.
+3. Me déconnecter, choisir niri dans SDDM, puis lancer `~/system-scripts/niri-check.sh`.
 
-## Usage quotidien
+## Au quotidien
 
 ```bash
 dot status
 dot add -u && dot commit -m "..." && dot push
-~/system-scripts/niri-check.sh      # après une mise à jour ou un changement de config
+~/system-scripts/niri-check.sh    # après une mise à jour, ou quand un truc me paraît bizarre
 ```
 
-Guide complet : `system-scripts/GUIDE.md`.
+## Si tu passes par là
+
+Tout est réglé pour ma machine : noms de disques, chemins, raccourcis. Prends ce qui t'intéresse, mais ne lance pas `install.sh` tel quel chez toi, il remplace des fichiers dans ton dossier personnel.

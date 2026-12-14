@@ -197,7 +197,7 @@ J'en garde cinq :
 | Plugin | À quoi il me sert | Ce que j'ai dû régler |
 |---|---|---|
 | System Monitor Plus | CPU, RAM et débit réseau dans la barre | *Fixed Text Width* et *Short Network Units*, sinon la barre bouge à chaque mesure |
-| Virtual Machine Manager | voir et piloter mes VM libvirt | vérifier qu'il pointe sur `qemu:///system`, installer `virt-viewer` et mettre `virt-viewer --attach --hotkeys=release-cursor=Super_L` comme commande du visualiseur (mes VM ont un affichage SPICE local, sans `--attach` virt-viewer refuse de s'y connecter) |
+| Virtual Machine Manager | voir et piloter mes VM libvirt | vérifier qu'il pointe sur `qemu:///system`, et mettre le chemin complet de `~/.local/bin/vm-console` comme commande du visualiseur : ce petit script ouvre la console dans virt-manager. Avec virt-viewer, il faut `virt-viewer --attach` (affichage SPICE local) |
 | SSH Connections | me connecter à un serveur depuis le lanceur (préfixe `;` par défaut, je l'ai changé) | lui donner la liste des serveurs, voir plus bas |
 | Dank Obsidian | ouvrir un coffre Obsidian depuis le lanceur (préfixe `\obs`) | désactiver l'option Flatpak quand Obsidian vient de pacman, sinon « No results found » |
 | Dank Pomodoro Timer | minuteur de travail | rien |
@@ -219,6 +219,8 @@ dms restart
 Si ça tourne mal : `mv "$f.bak" "$f" && dms restart`. Un serveur tapé à la main qui n'est pas dans la liste part dans l'historique du plugin, que je vide avec le bouton *Clear Host History*.
 
 Je ne mets pas `plugin_settings.json` dans ce dépôt : il contient la liste de mes serveurs, et le dépôt est public.
+
+Sur une installation neuve, ni les plugins ni leurs réglages ne reviennent avec les dotfiles. Je les réinstalle depuis Settings → Plugins, je refais les réglages du tableau, puis je relance le bloc SSH ci-dessus. Seul le script `vm-console` revient tout seul, avec le dépôt.
 
 ---
 

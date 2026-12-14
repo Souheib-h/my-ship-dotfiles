@@ -1,0 +1,28 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "dankObsidian": {
+      "repo": "https://github.com/Samoggino/dankObsidian",
+      "commit": "ff7477a97b420a1d69993be554b57d346fcdd2c9"
+    },
+    "dankPomodoroTimer": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankPomodoroTimer",
+      "commit": "12097b6b8ba28807c163aee7443f4de87ea57eff"
+    },
+    "sshConnections": {
+      "repo": "https://github.com/merdely/dms-plugins",
+      "path": "sshConnections",
+      "commit": "b45d16f30f56c16371d93ecf54c3d0b4c23a24a5"
+    },
+    "systemMonitorPlus": {
+      "repo": "https://github.com/Dadangdut33/dms-plugins",
+      "path": "SystemMonitorPlus",
+      "commit": "63fe6b87c497f1f7c2ea61432716817db1c5c3a4"
+    },
+    "virtManager": {
+      "repo": "https://github.com/solax76/DmsVirtualManager",
+      "commit": "8333d569798011ecb02902b2ab0a7b695390a376"
+    }
+  }
+}

@@ -134,6 +134,7 @@ plasma-meta
 playerctl
 podman
 power-profiles-daemon
+proton-vpn-gtk-app
 python-pip
 python-pipx
 python-virtualenv
@@ -183,6 +184,7 @@ usbutils
 vim
 virt-install
 virt-manager
+virt-viewer
 vivaldi
 vulkan-intel
 waydroid

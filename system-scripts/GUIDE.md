@@ -197,7 +197,7 @@ J'en garde cinq :
 | Plugin | À quoi il me sert | Ce que j'ai dû régler |
 |---|---|---|
 | System Monitor Plus | CPU, RAM et débit réseau dans la barre | *Fixed Text Width* et *Short Network Units*, sinon la barre bouge à chaque mesure |
-| Virtual Machine Manager | voir et piloter mes VM libvirt | vérifier qu'il pointe sur `qemu:///system` |
+| Virtual Machine Manager | voir et piloter mes VM libvirt | vérifier qu'il pointe sur `qemu:///system`, installer `virt-viewer` et mettre `virt-viewer --attach --hotkeys=release-cursor=Super_L` comme commande du visualiseur (mes VM ont un affichage SPICE local, sans `--attach` virt-viewer refuse de s'y connecter) |
 | SSH Connections | me connecter à un serveur depuis le lanceur (préfixe `;` par défaut, je l'ai changé) | lui donner la liste des serveurs, voir plus bas |
 | Dank Obsidian | ouvrir un coffre Obsidian depuis le lanceur (préfixe `\obs`) | désactiver l'option Flatpak quand Obsidian vient de pacman, sinon « No results found » |
 | Dank Pomodoro Timer | minuteur de travail | rien |

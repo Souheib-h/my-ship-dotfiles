@@ -6,6 +6,8 @@ Avant ça, j'ai passé plusieurs mois sur Hyprland avec HyDE. Ça marchait, mais
 
 Le chiffrement du disque (LUKS2, Secure Boot, TPM2 avec PIN) a son propre dépôt : `arch-encrypt-in-place`.
 
+![niri + DMS sur My-ship](system-scripts/screenshots/setup-niri-dms.jpg)
+
 ## Ce qu'il y a dedans
 
 C'est un dépôt bare : le dossier de travail, c'est directement mon `$HOME`. Je le manipule avec un alias :

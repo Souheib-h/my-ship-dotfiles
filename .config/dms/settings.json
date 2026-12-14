@@ -67,22 +67,6 @@
         {
           "id": "separator",
           "enabled": true
-        },
-        {
-          "id": "cpuUsage",
-          "enabled": true
-        },
-        {
-          "id": "separator",
-          "enabled": true
-        },
-        {
-          "id": "memUsage",
-          "enabled": true
-        },
-        {
-          "id": "separator",
-          "enabled": true
         }
       ],
       "rightWidgets": [
@@ -91,11 +75,15 @@
           "enabled": true
         },
         {
-          "id": "clipboard",
+          "id": "systemMonitorPlus",
           "enabled": true
         },
         {
           "id": "separator",
+          "enabled": true
+        },
+        {
+          "id": "clipboard",
           "enabled": true
         },
         {

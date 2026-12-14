@@ -8,6 +8,8 @@ Le chiffrement du disque (LUKS2, Secure Boot, TPM2 avec PIN) a son propre dépô
 
 ![niri + DMS sur My-ship](system-scripts/screenshots/setup-niri-dms.jpg)
 
+Mes fonds d'écran sont dans un dépôt à part : [my-ship-wallpapers](https://github.com/Souheib-h/my-ship-wallpapers).
+
 ## Ce qu'il y a dedans
 
 C'est un dépôt bare : le dossier de travail, c'est directement mon `$HOME`. Je le manipule avec un alias :

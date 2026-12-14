@@ -58,11 +58,11 @@
         },
         {
           "id": "clock",
-          "enabled": true
-        },
-        {
-          "id": "music",
-          "enabled": true
+          "enabled": true,
+          "clockDateOrder": "timeFirst",
+          "clockNotificationBadge": true,
+          "clockCompactMode": false,
+          "clockClickAction": "dash"
         },
         {
           "id": "separator",
@@ -75,37 +75,17 @@
           "enabled": true
         },
         {
-          "id": "systemMonitorPlus",
-          "enabled": true
-        },
-        {
-          "id": "separator",
-          "enabled": true
-        },
-        {
-          "id": "clipboard",
-          "enabled": true
-        },
-        {
-          "id": "notificationButton",
-          "enabled": true
-        },
-        {
-          "id": "separator",
-          "enabled": true
-        },
-        {
           "id": "battery",
           "enabled": true
         },
         {
-          "id": "separator",
+          "id": "systemMonitorPlus",
           "enabled": true
         },
         {
           "id": "systemTray",
           "enabled": true,
-          "overflowMode": "bar",
+          "overflowMode": "always",
           "trayUseInlineExpansion": false,
           "trayPopupSingleLine": false,
           "trayAutoOverflow": false,
@@ -113,6 +93,10 @@
         },
         {
           "id": "separator",
+          "enabled": true
+        },
+        {
+          "id": "virtManager",
           "enabled": true
         },
         {
@@ -327,6 +311,14 @@
   "dashOptions": {
     "overview": {
       "panelRows": 4
+    },
+    "media": {
+      "playerStyle": "material",
+      "artStyle": "square",
+      "animatedArt": true
+    },
+    "wallpaper": {
+      "layout": "carousel"
     }
   },
   "useSystemSoundTheme": true,
@@ -664,5 +656,43 @@
   "acPostLockMonitorTimeout": 15,
   "batteryLockTimeout": 300,
   "batteryMonitorTimeout": 600,
-  "batteryPostLockMonitorTimeout": 15
+  "batteryPostLockMonitorTimeout": 15,
+  "showAmPm": true,
+  "padHours12Hour": false,
+  "showSeconds": false,
+  "showWeekNumber": false,
+  "weatherEnabled": true,
+  "useAutoLocation": false,
+  "bluetoothMprisEnabled": false,
+  "scrollTitleEnabled": true,
+  "dashTabs": [
+    {
+      "id": "overview",
+      "enabled": true
+    },
+    {
+      "id": "media",
+      "enabled": true
+    },
+    {
+      "id": "wallpaper",
+      "enabled": true
+    },
+    {
+      "id": "weather",
+      "enabled": true
+    },
+    {
+      "id": "wellbeing",
+      "enabled": true
+    },
+    {
+      "id": "notifications",
+      "enabled": true
+    },
+    {
+      "id": "settings",
+      "enabled": false
+    }
+  ]
 }

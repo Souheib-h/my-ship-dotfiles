@@ -1,0 +1,4 @@
+#!/bin/sh
+# Appelé par le plugin DMS Virtual Machine Manager avec : --connect <uri> --wait <vm>
+# On ouvre la console de la VM dans virt-manager.
+exec virt-manager --connect "$2" --show-domain-console "$4"

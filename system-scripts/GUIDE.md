@@ -174,6 +174,35 @@ Pièges :
 
 Mesuré : DMS démarre 0,4 s après niri, puis met 2 à 4 s à charger son interface. Au repos : environ 1,4 Go de RAM (DMS ≈ 310 Mo, niri ≈ 40 Mo).
 
+### 6.9. Plugins DMS
+
+| Plugin | Rôle | À régler |
+|---|---|---|
+| System Monitor Plus | CPU, RAM et débit réseau dans la barre | Activer *Fixed Text Width* et *Short Network Units*, sinon la barre bouge à chaque mesure |
+| Virtual Machine Manager | État et pilotage des VM libvirt | Vérifier qu'il pointe sur `qemu:///system` |
+| SSH Connections | Connexions SSH depuis le lanceur (préfixe `;` par défaut, réglable) | Remplir la liste des serveurs (voir ci-dessous) |
+| Dank Obsidian | Ouvrir un coffre Obsidian depuis le lanceur (préfixe `\obs`) | **Désactiver l'option Flatpak** si Obsidian vient de pacman, sinon « No results found » |
+| Dank Pomodoro Timer | Minuteur de travail | |
+
+Incompatibles avec DMS 2.1.2 : **Media Control Plus** et **Media Controls Plus** (`DankAlbumArt is not a type`). Garder le widget Media intégré.
+
+**Remplir SSH Connections à partir de `~/.ssh/config`** : le plugin ne lit pas ce fichier, il garde sa propre liste dans `~/.config/dms/plugin_settings.json`. Ce bloc y copie tous les alias `Host` (sauf les motifs avec `*` ou `?` et `github.com`). Chaque connexion lance `ssh <alias>` et reprend donc l'utilisateur, le port, la clé et le rebond définis dans `~/.ssh/config`. À relancer après chaque ajout de `Host` :
+
+```bash
+f=~/.config/dms/plugin_settings.json
+cp "$f" "$f.bak"
+awk 'tolower($1)=="host"{for(i=2;i<=NF;i++) if($i !~ /[*?]/ && $i!="github.com") print $i}' ~/.ssh/config \
+  | awk '!seen[$0]++' | jq -R '{server: ., options: ""}' | jq -s . > /tmp/ssh-list.json
+jq --slurpfile l /tmp/ssh-list.json '.sshConnections.server_list = $l[0]' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+jq -r '.sshConnections.server_list[].server' "$f"
+dms restart
+```
+
+Retour arrière : `mv "$f.bak" "$f" && dms restart`. Les serveurs tapés à la main hors de la liste vont dans l'historique du plugin (bouton *Clear Host History* pour le vider).
+
+⚠️ Ne pas suivre `~/.config/dms/plugin_settings.json` dans le dépôt : il contient la liste des serveurs, et le dépôt est public.
+
+
 ---
 
 ## 7. SDDM : thème qylock orbital
